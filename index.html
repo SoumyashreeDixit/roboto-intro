@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cute Mini Robot</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background:linear-gradient(to bottom,#fdfbff,#e9f6ff);
+    overflow:hidden;
+    font-family:Arial, sans-serif;
+}
+
+.robot{
+    position:relative;
+    width:260px;
+    height:360px;
+    animation:float 3s ease-in-out infinite;
+    transition:0.5s;
+}
+
+/* FLOAT */
+
+@keyframes float{
+
+    0%,100%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-15px);
+    }
+
+}
+
+/* HEAD */
+
+.head{
+    position:absolute;
+    width:210px;
+    height:170px;
+    background:white;
+    border-radius:50px;
+    left:50%;
+    transform:translateX(-50%);
+    box-shadow:0 15px 35px rgba(0,0,0,0.12);
+}
+
+/* FACE */
+
+.face{
+    position:absolute;
+    width:160px;
+    height:100px;
+    background:#1e2430;
+    border-radius:30px;
+    left:50%;
+    top:28px;
+    transform:translateX(-50%);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:30px;
+}
+
+/* EYES */
+
+.eye{
+    width:30px;
+    height:30px;
+    background:#7de2ff;
+    border-radius:50%;
+    box-shadow:0 0 20px #7de2ff;
+    position:relative;
+    animation:blink 4s infinite;
+}
+
+.eye::after{
+    content:'';
+    position:absolute;
+    width:8px;
+    height:8px;
+    background:white;
+    border-radius:50%;
+    top:4px;
+    left:5px;
+}
+
+@keyframes blink{
+
+    0%,92%,100%{
+        transform:scaleY(1);
+    }
+
+    95%{
+        transform:scaleY(0.1);
+    }
+
+}
+
+/* SMILE */
+
+.smile{
+    position:absolute;
+    width:35px;
+    height:18px;
+    border-bottom:4px solid white;
+    border-radius:0 0 30px 30px;
+    bottom:18px;
+    left:50%;
+    transform:translateX(-50%);
+}
+
+/* ANTENNA */
+
+.antenna{
+    position:absolute;
+    width:8px;
+    height:45px;
+    background:#cfd8e6;
+    top:-30px;
+    border-radius:10px;
+}
+
+.antenna::after{
+    content:'';
+    position:absolute;
+    width:22px;
+    height:22px;
+    background:#8cecff;
+    border-radius:50%;
+    top:-12px;
+    left:50%;
+    transform:translateX(-50%);
+    box-shadow:0 0 20px #8cecff;
+}
+
+.left-a{
+    left:45px;
+    transform:rotate(-25deg);
+}
+
+.right-a{
+    right:45px;
+    transform:rotate(25deg);
+}
+
+/* BODY */
+
+.body{
+    position:absolute;
+    width:170px;
+    height:150px;
+    background:white;
+    border-radius:40px;
+    left:50%;
+    top:145px;
+    transform:translateX(-50%);
+    box-shadow:0 15px 35px rgba(0,0,0,0.1);
+}
+
+/* HEART */
+
+.heart{
+    position:absolute;
+    font-size:45px;
+    left:50%;
+    top:45px;
+    transform:translateX(-50%);
+    animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+
+    0%,100%{
+        transform:translateX(-50%) scale(1);
+    }
+
+    50%{
+        transform:translateX(-50%) scale(1.2);
+    }
+
+}
+
+/* ARMS */
+
+.arm{
+    position:absolute;
+    width:32px;
+    height:95px;
+    background:white;
+    border-radius:30px;
+    top:170px;
+    box-shadow:0 10px 20px rgba(0,0,0,0.08);
+}
+
+.left-arm{
+    left:18px;
+    transform:rotate(20deg);
+}
+
+.right-arm{
+    right:18px;
+    transform:rotate(-20deg);
+}
+
+/* LEGS */
+
+.leg{
+    position:absolute;
+    width:40px;
+    height:90px;
+    background:white;
+    border-radius:30px;
+    bottom:0;
+    box-shadow:0 10px 20px rgba(0,0,0,0.08);
+}
+
+.left-leg{
+    left:75px;
+}
+
+.right-leg{
+    right:75px;
+}
+
+/* SPARKLES */
+
+.sparkle{
+    position:absolute;
+    font-size:24px;
+    animation:twinkle 2s infinite;
+}
+
+.s1{
+    left:-20px;
+    top:60px;
+}
+
+.s2{
+    right:-10px;
+    top:120px;
+}
+
+.s3{
+    left:40px;
+    bottom:20px;
+}
+
+@keyframes twinkle{
+
+    0%,100%{
+        opacity:0.3;
+        transform:scale(1);
+    }
+
+    50%{
+        opacity:1;
+        transform:scale(1.4);
+    }
+
+}
+
+/* BUTTONS */
+
+.controls{
+    margin-top:40px;
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+button{
+    padding:12px 22px;
+    border:none;
+    border-radius:999px;
+    background:#222;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+    font-size:15px;
+}
+
+button:hover{
+    transform:translateY(-4px) scale(1.05);
+}
+
+/* MESSAGE */
+
+.message{
+    margin-top:20px;
+    font-size:22px;
+    color:#333;
+    font-weight:bold;
+}
+
+/* KISS */
+
+.kiss{
+    position:absolute;
+    font-size:40px;
+    opacity:0;
+    pointer-events:none;
+}
+
+/* JUMP */
+
+.jump{
+    animation:jump 0.8s;
+}
+
+@keyframes jump{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-90px);
+    }
+
+}
+
+/* SPIN */
+
+.spin{
+    animation:spin 1s linear;
+}
+
+@keyframes spin{
+
+    from{
+        transform:rotate(0deg);
+    }
+
+    to{
+        transform:rotate(360deg);
+    }
+
+}
+
+/* DANCE */
+
+.dance{
+    animation:dance 0.4s infinite alternate;
+}
+
+@keyframes dance{
+
+    from{
+        transform:rotate(-10deg);
+    }
+
+    to{
+        transform:rotate(10deg);
+    }
+
+}
+
+/* MOVE AROUND */
+
+.move{
+    animation:moveAround 6s linear infinite;
+}
+
+@keyframes moveAround{
+
+    0%{
+        transform:translate(0,0);
+    }
+
+    20%{
+        transform:translate(250px,-80px);
+    }
+
+    40%{
+        transform:translate(-220px,120px);
+    }
+
+    60%{
+        transform:translate(180px,180px);
+    }
+
+    80%{
+        transform:translate(-180px,-120px);
+    }
+
+    100%{
+        transform:translate(0,0);
+    }
+
+}
+
+/* FLY KISS */
+
+@keyframes flyKiss{
+
+    0%{
+        opacity:0;
+        transform:translate(0,0) scale(0.5);
+    }
+
+    20%{
+        opacity:1;
+    }
+
+    100%{
+        opacity:0;
+        transform:translate(180px,-120px) scale(1.4);
+    }
+
+}
+
+/* Laugh */
+
+/* JOKE CLOUD */
+
+.joke-cloud{
+    position:absolute;
+    top: 120px;
+    right: 26%;
+    max-width:260px;
+    background:white;
+    padding:18px 22px;
+    border-radius:30px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.12);
+    opacity:0;
+    transform:scale(0.8);
+    transition:0.4s;
+    font-size:15px;
+    line-height:1.5;
+    color:#333;
+}
+
+/* cloud tail */
+
+.joke-cloud::after{
+    content:'';
+    position:absolute;
+    width:24px;
+    height:24px;
+    background:white;
+    bottom:-8px;
+    left:30px;
+    transform:rotate(45deg);
+}
+
+/* thinking animation */
+
+.thinking{
+    animation:thinkingAnim 0.8s infinite alternate;
+}
+
+@keyframes thinkingAnim{
+
+    from{
+        transform:translateY(0px);
+    }
+
+    to{
+        transform:translateY(-6px);
+    }
+
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width:768px){
+
+    body{
+        padding:20px;
+    }
+
+    .robot{
+        width:190px;
+        height:290px;
+        transform:scale(0.9);
+    }
+
+    /* HEAD */
+
+    .head{
+        width:160px;
+        height:130px;
+    }
+
+    .face{
+        width:120px;
+        height:75px;
+        top:22px;
+        gap:18px;
+    }
+
+    .eye{
+        width:22px;
+        height:22px;
+    }
+
+    .smile{
+        width:26px;
+        height:12px;
+        bottom:12px;
+    }
+
+    /* ANTENNA */
+
+    .antenna{
+        height:35px;
+    }
+
+    .antenna::after{
+        width:16px;
+        height:16px;
+    }
+
+    /* BODY */
+
+    .body{
+        width:130px;
+        height:120px;
+        top:112px;
+    }
+
+    .heart{
+        font-size:32px;
+        top:38px;
+    }
+
+    /* ARMS */
+
+    .arm{
+        width:24px;
+        height:70px;
+        top:140px;
+    }
+
+    .left-arm{
+        left:20px;
+    }
+
+    .right-arm{
+        right:20px;
+    }
+
+    /* LEGS */
+
+    .leg{
+        width:28px;
+        height:70px;
+    }
+
+    .left-leg{
+        left:58px;
+    }
+
+    .right-leg{
+        right:58px;
+    }
+
+    /* BUTTONS */
+
+    .controls{
+        gap:10px;
+        margin-top:20px;
+    }
+
+    button{
+        padding:10px 16px;
+        font-size:13px;
+    }
+
+    /* MESSAGE */
+
+    .message{
+        font-size:18px;
+        text-align:center;
+        padding:0 10px;
+    }
+
+    /* JOKE CLOUD */
+
+    .joke-cloud{
+        max-width:200px;
+        right:10px;
+        top:40px;
+        font-size:13px;
+        padding:14px 18px;
+    }
+
+}
+
+/* EXTRA SMALL PHONES */
+
+@media (max-width:480px){
+
+    .robot{
+        transform:scale(0.75);
+    }
+
+    .controls{
+        width:100%;
+        justify-content:center;
+    }
+
+    button{
+        font-size:12px;
+        padding:8px 14px;
+    }
+
+    .message{
+        font-size:16px;
+    }
+
+    .joke-cloud{
+        max-width:170px;
+        font-size:12px;
+        right:0;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="robot" id="robot">
+
+<div class="sparkle s1">✨</div>
+<div class="sparkle s2">💙</div>
+<div class="sparkle s3">✨</div>
+
+<div class="head">
+
+    <div class="antenna left-a"></div>
+    <div class="antenna right-a"></div>
+
+    <div class="face">
+
+        <div class="eye"></div>
+        <div class="eye"></div>
+
+        <div class="smile"></div>
+
+    </div>
+
+</div>
+
+<div class="arm left-arm"></div>
+<div class="arm right-arm"></div>
+
+<div class="body">
+    <div class="heart">💛</div>
+</div>
+
+<div class="leg left-leg"></div>
+<div class="leg right-leg"></div>
+
+</div>
+
+<div class="controls">
+
+    <button onclick="jumpRobot()">Jump</button>
+
+    <button onclick="danceRobot()">Dance</button>
+
+    <button onclick="spinRobot()">Spin</button>
+
+    <button onclick="moveRobot()">Move Around</button>
+
+    <button onclick="loveRobot()">Love</button>
+
+    <button onclick="stopRobot()">Stop</button>
+
+    <button onclick="laughRobot()">Laugh</button>
+
+</div>
+
+<div class="message" id="message">
+    Helloooo Human 😄
+</div>
+
+<div class="kiss" id="kiss">😘</div>
+
+<div class="joke-cloud" id="jokeCloud">
+    <span id="jokeText"></span>
+</div>
+
+<script>
+
+const robot = document.getElementById('robot');
+
+const message = document.getElementById('message');
+
+const kiss = document.getElementById('kiss');
+
+/* RESET */
+
+function reset(){
+
+    robot.classList.remove(
+        'jump',
+        'dance',
+        'spin',
+        'move',
+        'thinking'
+    );
+
+}
+
+/* JUMP */
+
+function jumpRobot(){
+
+    reset();
+
+    void robot.offsetWidth;
+
+    robot.classList.add('jump');
+
+    message.innerText = 'Wheeee 🚀';
+
+}
+
+/* DANCE */
+
+function danceRobot(){
+
+    reset();
+
+    void robot.offsetWidth;
+
+    robot.classList.add('dance');
+
+    message.innerText = 'Cute dance activated 💃';
+
+}
+
+/* SPIN */
+
+function spinRobot(){
+
+    reset();
+
+    void robot.offsetWidth;
+
+    robot.classList.add('spin');
+
+    message.innerText = 'Spinninggg 🤖';
+
+}
+
+/* MOVE */
+
+function moveRobot(){
+
+    reset();
+
+    void robot.offsetWidth;
+
+    robot.classList.add('move');
+
+    message.innerText = 'Zooming around the screen 🚀';
+
+}
+
+/* LOVE */
+
+function loveRobot(){
+
+    message.innerText = 'Sending loveee 💙';
+
+    kiss.style.opacity = '1';
+
+    kiss.style.left = '50%';
+
+    kiss.style.top = '45%';
+
+    kiss.style.animation = 'none';
+
+    void kiss.offsetWidth;
+
+    kiss.style.animation = 'flyKiss 1.5s ease forwards';
+
+}
+
+/* STOP */
+
+function stopRobot(){
+
+    reset();
+
+    message.innerText = 'Standing peacefully ✨';
+
+}
+
+/* JOKES */
+
+const jokes = [
+
+    "Why did the robot go to school? 🤖 Because it had a lot of bytes!",
+
+    "I told my charger a joke... now it's fully charged 😂",
+
+    "Why are robots bad at secrets? Because they always leak data 😭",
+
+    "I tried dancing... gravity said NO 💀",
+
+    "Why did the robot blush? Because it saw the motherboard 😳",
+
+    "My WiFi and I need space... we're not connecting 😭",
+
+    "Robots don't panic... they just reboot emotionally 😂",
+
+    "I would tell a coding joke... but it has too many bugs 🐛",
+
+    "Why did the robot go broke? Because it used all its cache 😂",
+
+    "I asked AI for happiness... it returned 404 😭",
+
+    "My robot friend loves music... especially heavy metal 🤘",
+
+    "Why don’t robots get tired? Because they recharge emotionally 🔋",
+
+    "I tried to tell a joke to my CPU... it couldn’t process it 💀",
+
+    "Robots don’t gossip... they just transfer data secretly 🤫",
+
+    "I opened 47 tabs for coding... now my laptop is praying 🙏",
+
+    "My code works perfectly... until someone watches me 👀",
+
+    "Why did the robot become a chef? It had great byte-sized recipes 🍔",
+
+    "I told my robot to clean my room... now it owns the house 😭",
+
+    "Debugging: removing one bug and creating seventeen more 🐛",
+
+    "Why did the robot get glasses? To improve its web sight 🤓",
+
+    "My keyboard and I are in a toxic relationship 💔",
+
+    "Robots don’t cry... they leak coolant 😭",
+
+    "I gave my robot coffee... now it overthinks faster ☕",
+
+    "My WiFi signal disappears exactly when motivation arrives 📡",
+
+    "Why was the robot so calm? It had excellent control-alt-delete skills 😌",
+
+    "I asked the robot for homework help... it asked for charging first 🔌",
+
+    "Humans need sleep. Robots need software updates 😴",
+
+    "I accidentally complimented ChatGPT... now it’s emotionally attached 😂"
+
+];
+
+const jokeCloud = document.getElementById('jokeCloud');
+
+const jokeText = document.getElementById('jokeText');
+
+function laughRobot(){
+
+    reset();
+
+    robot.classList.add('thinking');
+
+    message.innerText = 'Thinking of a joke 🤔';
+
+    jokeCloud.style.opacity = '0';
+
+    jokeCloud.style.transform = 'scale(0.8)';
+
+    jokeText.innerText = '...';
+
+    setTimeout(()=>{
+
+        const randomJoke =
+            jokes[Math.floor(Math.random() * jokes.length)];
+
+        jokeText.innerText = randomJoke;
+
+        jokeCloud.style.opacity = '1';
+
+        jokeCloud.style.transform = 'scale(1)';
+
+        message.innerText = 'Hehehe 😂';
+
+        robot.classList.remove('thinking');
+
+    },1500);
+
+}
+
+
+</script>
+
+</body>
+</html>
